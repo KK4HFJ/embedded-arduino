@@ -3,7 +3,7 @@
 
 // Example testing sketch for various DHT humidity/temperature sensors
 // Written by ladyada, public domain
-// Fahrenheit conversion and LCD code added by Steve Spence, http://arduinotronics.blogspot.com
+// Fahrenheit conversion and LCD code added by Steve Spence, https://kk4hfj.com/
 
 #include <LiquidCrystal.h>
 
