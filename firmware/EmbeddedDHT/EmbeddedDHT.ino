@@ -16,7 +16,7 @@
 #define DHTTYPE DHT11            // DHT11, DHT22 or DHT21
 #define USE_THERMOSTAT 0         // 1 = read the setpoint pot and drive HEAT/COOL outputs
 const float SET_MIN_F = 50, SET_MAX_F = 90;   // pot range
-const float BAND_F = 1.0;        // hysteresis each side of the setpoint
+const float BAND_F = 2.0;        // starts this far from the setpoint, stops at it (a DHT11 step is 1.8 F)
 const uint32_t READ_MS = 2000;   // DHT11 needs >= 1 s between reads
 // -------------------------------------------------------------------------
 
@@ -57,8 +57,10 @@ void loop() {
   float set = SET_MIN_F + (SET_MAX_F - SET_MIN_F) * analogRead(POT_PIN) / 1023.0;
   if (isnan(f)) { heating = cooling = false; }
   else {
-    heating = heating ? f < set + BAND_F : f < set - BAND_F;
-    cooling = cooling ? f > set - BAND_F : f > set + BAND_F;
+    // Stop at the setpoint, not beyond it: running on to the far side of the band would
+    // start the other output, and heat and cool would take turns.
+    heating = heating ? f < set : f < set - BAND_F;
+    cooling = cooling ? f > set : f > set + BAND_F;
   }
   digitalWrite(HEAT_PIN, heating);
   digitalWrite(COOL_PIN, cooling);

@@ -33,7 +33,8 @@ LCD RW to ground. 16 MHz crystal on pins 9–10 with 22 pF caps, 10 kΩ reset pu
 | 3 | `lcd.begin()` + `lcd.clear()` every pass | Flicker | Once in `setup()`, labels drawn once, values in fixed fields |
 | 4 | No delay between DHT reads | DHT11 needs ≥1 s between reads; back-to-back reads return stale data or fail | 2 s loop |
 | 5 | LCD only updated inside the `else` | A failed read leaves the last values on screen with no warning | Shows `--` |
-| 6 | Step 8 points to articles on my old blog | No longer my site | Thermostat code included here |
+| 6 | First version of this thermostat ran heat on to setpoint + band, where cooling starts | Heat and cool took turns | Each output stops at the setpoint; band widened to 2 °F |
+| 7 | Step 8 points to articles on my old blog | No longer my site | Thermostat code included here |
 
 ## License
 
